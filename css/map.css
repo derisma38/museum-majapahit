@@ -1,0 +1,176 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Georgia, 'Times New Roman', serif;
+}
+
+body {
+    background-color: #f6f0e4;
+    color: #332924;
+    line-height: 1.6;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* Background Video & Overlay */
+.bg-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+    filter: sepia(20%);
+    pointer-events: none;
+}
+
+.page-overlay {
+    background-color: rgba(245, 239, 230, 0.72);
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Navbar Ramping & Tombol 3D */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 5%;
+    background-color: #f3ece1;
+    border-bottom: 1.5px solid #36271d;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+}
+
+.logo {
+    text-decoration: none;
+    font-size: 1.35rem;
+    font-weight: bold;
+    color: #822b20;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.btn-3d {
+    display: inline-block;
+    text-decoration: none;
+    background-color: #efe1c6;
+    color: #36271d;
+    padding: 8px 16px;
+    border: 1px solid #4a3525;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 0.85rem;
+    box-shadow: 0 2.5px 0 #c9b593;
+    transition: all 0.1s ease;
+}
+
+.btn-3d:hover {
+    background-color: #e6d3b1;
+}
+
+.btn-3d:active {
+    transform: translateY(2.5px);
+    box-shadow: 0 0 0 #c9b593;
+}
+
+/* Container & Kartu Konten */
+.container {
+    flex: 1;
+    width: 100%;
+    max-width: 1100px;
+    margin: 36px auto;
+    padding: 0 20px;
+}
+
+.content-section {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 36px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.map-box {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: #faf7f2;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+.map-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.content-section h2 {
+    font-size: 1.5rem;
+    color: #332924;
+    text-align: center;
+    line-height: 1.35;
+}
+
+/* Footer */
+.footer {
+    background-color: #2b1d19;
+    color: #d6ccc8;
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: auto;
+}
+
+.footer h4 {
+    color: #ffffff;
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+}
+
+.footer p {
+    font-size: 0.95rem;
+}
+
+.footer .copyright {
+    margin-top: 15px;
+    font-size: 0.85rem;
+    color: #9e918c;
+}
+
+/* Responsif HP */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 10px;
+        position: static;
+        padding: 14px 15px;
+    }
+
+    .nav-menu {
+        justify-content: center;
+    }
+
+    .content-section {
+        padding: 22px 18px;
+    }
+
+    .content-section h2 {
+        font-size: 1.2rem;
+    }
+}

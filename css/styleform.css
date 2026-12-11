@@ -1,0 +1,292 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    color: #332924;
+    position: relative;
+}
+
+.bg-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;       /* memenuhi layar secara proporsional tanpa gepeng */
+    z-index: -1;             /* ngunci video di bg */
+    filter: sepia(20%);      /* filter retro pada video */
+    pointer-events: none;    /* supaya video ga ganggu interaksi tombol */
+}
+
+/* filter transparan di atas video */
+.page-overlay {
+    background-color: rgba(245, 239, 230, 0.646);
+    min-height: 100vh;
+    width: 100%;
+    padding-bottom: 40px;
+}
+
+/* Navbar Singkat */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 5%;            /* Tinggi navbar lebih ramping */
+    background-color: #f3ece1;
+    border-bottom: 1.5px solid #36271d; /* Garis batas bawah cokelat tua */
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+}
+
+.logo {
+    text-decoration: none;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.35rem;         /* Ukuran teks logo proporsional */
+    font-weight: bold;
+    color: #822b20;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* Tombol 3D di Navbar (Ukuran Pas) */
+.nav-menu .btn-3d {
+    display: inline-block;
+    width: auto;
+    text-decoration: none;
+    font-family: Georgia, 'Times New Roman', serif;
+    background-color: #efe1c6;
+    color: #36271d;
+    padding: 8px 16px;           /* Ukuran tombol lebih ramping */
+    border: 1px solid #4a3525;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 0.85rem;
+    box-shadow: 0 2.5px 0 #c9b593;
+    transition: all 0.1s ease;
+    cursor: pointer;
+}
+
+.nav-menu .btn-3d:hover {
+    background-color: #e6d3b1;
+}
+
+.nav-menu .btn-3d:active {
+    transform: translateY(2.5px);
+    box-shadow: 0 0 0 #c9b593;
+}
+
+/* Container Tiket di Bawah Navbar */
+.ticket-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 480px;
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    border-top: 5px solid #b84a39;
+    margin: 30px auto 0 auto;
+}
+
+.ticket-container h2 {
+    text-align: center;
+    color: #4a2018;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #6e5d54;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+    color: #332924;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d6ccc8;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    background-color: #fdfbfa;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #b84a39;
+}
+
+/* total harga */
+.total-box {
+    background-color: #efe8e1;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 4px solid #b84a39;
+}
+
+.total-box span {
+    font-size: 0.9rem;
+    color: #4a2018;
+}
+
+.total-box strong {
+    font-size: 1.2rem;
+    color: #b84a39;
+}
+
+/* Tombol Aksi di Form / Pembayaran / Struk */
+.ticket-container .btn-3d {
+    width: 100%;
+    background-color: #b84a39;
+    color: #ffffff;
+    border: none;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #7a2c20;
+    transition: all 0.1s ease;
+}
+
+.ticket-container .btn-3d:hover {
+    background-color: #c95543;
+}
+
+.ticket-container .btn-3d:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 #7a2c20;
+}
+
+/* menyembunyikan tahap */
+.hidden {
+    display: none;
+}
+
+/* tampilan pembayaran berupa qris / norek */
+.payment-box {
+    background-color: #fdf8f5;
+    border: 1px solid #e6dcd5;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.payment-box h3 {
+    color: #4a2018;
+    margin-bottom: 8px;
+}
+
+.highlight-price {
+    color: #b84a39;
+    font-size: 1.2rem;
+}
+
+.pay-desc {
+    font-size: 0.9rem;
+    color: #5c4d45;
+    margin: 15px 0 12px 0;
+}
+
+.qris-img {
+    width: 180px;
+    height: 180px;
+    border: 2px solid #d6ccc8;
+    border-radius: 8px;
+    padding: 8px;
+    background: #ffffff;
+}
+
+.merchant-name {
+    font-size: 0.8rem;
+    color: #777;
+    margin-top: 8px;
+}
+
+.norek-card {
+    background-color: #ffffff;
+    border: 1px dashed #b84a39;
+    padding: 15px;
+    border-radius: 8px;
+    line-height: 1.8;
+}
+
+.atas-nama {
+    font-size: 0.85rem;
+    color: #6e5d54;
+    margin-top: 5px;
+}
+
+/* tampilan konfir struk ke email */
+.success-box {
+    background-color: #f2f9f4;
+    border: 1px solid #c3e6cb;
+    border-radius: 10px;
+    padding: 22px 18px;
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.check-icon {
+    font-size: 2.2rem;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.success-box h3 {
+    color: #216e39;
+    margin-bottom: 10px;
+}
+
+.success-box p {
+    font-size: 0.92rem;
+    color: #332924;
+    line-height: 1.5;
+}
+
+.email-badge {
+    background-color: #ffffff;
+    border: 1px solid #b7dfc2;
+    color: #1b5e30;
+    font-weight: bold;
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin: 12px 0;
+    word-break: break-all;
+}
+
+.small-note {
+    font-size: 0.85rem !important;
+    color: #555 !important;
+}
